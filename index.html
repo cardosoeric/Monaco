@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mônaco: O Principado do Glamour | Expedição Interdisciplinar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #CE1126;
+            --primary-dark: #A50D1E;
+            --secondary: #F7D117;
+            --dark: #1a1a1a;
+            --light: #f8f8f8;
+            --accent: #CE1126;
+            --gray: #6c757d;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header e Navegação */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background-color: rgba(255, 255, 255, 0.98);
+            padding: 5px 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1594736797933-d0e031503bdb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(206, 17, 38, 0.3);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(206, 17, 38, 0.4);
+        }
+
+        /* Seções */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        .section-dark {
+            background-color: var(--dark);
+            color: white;
+        }
+
+        .section-dark .section-title h2 {
+            color: white;
+        }
+
+        /* Cards de Disciplinas */
+        .disciplines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .discipline-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .discipline-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card-header i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-body h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* Gráficos */
+        .charts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        /* Galeria */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            height: 200px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 50px auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--primary);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border: 4px solid var(--primary);
+            border-radius: 50%;
+            top: 15px;
+            z-index: 1;
+        }
+
+        .left {
+            left: 0;
+        }
+
+        .right {
+            left: 50%;
+        }
+
+        .left::after {
+            right: -10px;
+        }
+
+        .right::after {
+            left: -10px;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-content h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* Glossário */
+        .glossary-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .glossary-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+        }
+
+        .glossary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .glossary-card h3 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .glossary-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .glossary-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 70px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p {
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+            }
+            
+            .left, .right {
+                left: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section {
+                padding: 70px 0;
+            }
+            
+            .disciplines-grid, .charts-container, .glossary-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animações */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .stagger-item {
+            opacity: 0;
+        }
+
+        /* Botão de voltar ao topo */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+            box-shadow: 0 4px 15px rgba(206, 17, 38, 0.3);
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header e Navegação -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#inicio" class="logo">
+                    <i class="fas fa-crown logo-icon"></i>
+                    <span class="logo-text">Mônaco Interdisciplinar</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#geografia">Geografia</a></li>
+                    <li><a href="#historia">História</a></li>
+                    <li><a href="#cultura">Cultura</a></li>
+                    <li><a href="#economia">Economia</a></li>
+                    <li><a href="#tecnologia">Tecnologia</a></li>
+                </ul>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1 class="fade-in">Mônaco: O Principado do Glamour</h1>
+            <p class="fade-in">Uma expedição interdisciplinar pelo pequeno principado que reúne luxo, história e inovação</p>
+            <a href="#geografia" class="btn fade-in">Iniciar Expedição</a>
+        </div>
+    </section>
+
+    <!-- Seção Geografia -->
+    <section id="geografia" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Geografia</h2>
+                <p>Conheça a localização, clima e aspectos físicos do principado de Mônaco</p>
+            </div>
+            
+            <div class="disciplines-grid">
+                <div class="discipline-card stagger-item">
+                    <div class="card-header">
+                        <i class="fas fa-globe-europe"></i>
+                        <h3>Localização</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Mônaco é um microestado soberano localizado na Riviera Francesa, na Europa Ocidental. É o segundo menor país do mundo, depois do Vaticano.</p>
+                        <p><strong>Coordenadas:</strong> 43°44′N 7°25′E</p>
+                        <p><strong>Área total:</strong> 2,02 km²</p>
+                        <p><strong>Fronteiras:</strong> Cercado pela França em três lados e pelo Mar Mediterrâneo no quarto lado.</p>
+                    </div>
+                </div>
+                
+                <div class="discipline-card stagger-item">
+                    <div class="card-header">
+                        <i class="fas fa-cloud-sun"></i>
+                        <h3>Clima</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Mônaco possui um clima mediterrâneo ameno com verões quentes e invernos suaves:</p>
+                        <ul>
+                            <li><strong>Verão:</strong> Seco e ensolarado (junho a setembro)</li>
+                            <li><strong>Outono:</strong> Temperaturas amenas e agradáveis</li>
+                            <li><strong>Inverno:</strong> Suave com pouca precipitação</li>
+                            <li><strong>Primavera:</strong> Florescimento e temperaturas em ascensão</li>
+                        </ul>
+                        <p><strong>Temperatura média anual:</strong> 16°C</p>
+                    </div>
+                </div>
+                
+                <div class="discipline-card stagger-item">
+                    <div class="card-header">
+                        <i class="fas fa-mountain"></i>
+                        <h3>Relevo e Urbanização</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Mônaco é caracterizado por um terreno acidentado e íngreme, com sua área urbana construída nas encostas das colinas que descem até o mar.</p>
+                        <p>O país está dividido em quatro bairros principais: Monaco-Ville (a cidade velha), La Condamine (área portuária), Monte Carlo (centro de entretenimento) e Fontvieille (área recuperada do mar).</p>
+                        <p><strong>Ponto mais alto:</strong> Caminho das Révoires, 164,4 metros</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="charts-container">
+                <div class="chart-card stagger-item">
+                    <h3 class="chart-title">Uso do Território</h3>
+                    <canvas id="landUseChart"></canvas>
+                </div>
+                
+                <div class="chart-card stagger-item">
+                    <h3 class="chart-title">População por Bairro</h3>
+                    <canvas id="populationChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção História -->
+    <section id="historia" class="section section-dark">
+        <div class="container">
+            <div class="section-title">
+                <h2>História</h2>
+                <p>Eventos históricos que moldaram o principado de Mônaco</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item left stagger-item">
+                    <div class="timeline-content">
+                        <h3>Fundação (1215)</h3>
+                        <p>Mônaco foi fundado como uma colônia de Gênova. A família Grimaldi estabeleceu seu controle sobre a região em 1297, quando François Grimaldi, disfarçado de monge, capturou a fortaleza.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right stagger-item">
+                    <div class="timeline-content">
+                        <h3>Independência (1489)</h3>
+                        <p>Mônaco ganhou reconhecimento de sua independência pelo Rei da França. O principado manteve sua soberania através de alianças estratégicas com potências vizinhas.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left stagger-item">
+                    <div class="timeline-content">
+                        <h3>Era Moderna (1861)</h3>
+                        <p>O Príncipe Charles III assinou um tratado com a França, cedendo a maior parte do território monegasco em troca de plena independência e estabelecimento de uma união aduaneira.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right stagger-item">
+                    <div class="timeline-content">
+                        <h3>Casino de Monte Carlo (1863)</h3>
+                        <p>Abertura do Casino de Monte Carlo, que se tornaria uma das principais fontes de renda do principado e símbolo internacional de luxo e entretenimento.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left stagger-item">
+                    <div class="timeline-content">
+                        <h3>Constituição (1911)</h3>
+                        <p>O Príncipe Albert I outorgou a primeira constituição de Mônaco, estabelecendo uma monarquia constitucional e limitando os poderes do príncipe.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right stagger-item">
+                    <div class="timeline-content">
+                        <h3>Rainier III e Grace Kelly (1956)</h3>
+                        <p>Casamento do Príncipe Rainier III com a atriz americana Grace Kelly, que trouxe atenção internacional para Mônaco e ajudou a modernizar o país.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Cultura -->
+    <section id="cultura" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Cultura e Sociedade</h2>
+                <p>Expressões culturais, valores sociais e tradições monegascas</p>
+            </div>
+            
+            <div class="disciplines-grid">
+                <div class="discipline-card stagger-item">
+                    <div class="card-header">
+                        <i class="fas fa-palette"></i>
+                        <h3>Artes e Entretenimento</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Mônaco é um centro cultural importante na Riviera Francesa:</p>
+                        <ul>
+                            <li><strong>Ópera de Monte Carlo:</strong> Inaugurada em 1879, com arquitetura de Charles Garnier</li>
+                            <li><strong>Balé de Monte Carlo:</strong> Companhia de balé de renome internacional</li>
+                            <li><strong>Museu Oceanográfico:</strong> Fundado pelo Príncipe Albert I, pioneiro na oceanografia</li>
+                            <li><strong>Festival Internacional de Circo:</strong> Evento anual de prestígio</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="discipline-card stagger-item">
+                    <div class="card-header">
+                        <i class="fas fa-flag-checkered"></i>
+                        <h3>Esportes</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Mônaco é famoso por eventos esportivos de elite:</p>
+                        <ul>
+                            <li><strong>Grande Prêmio de Mônaco:</strong> Corrida de Fórmula 1 mais prestigiada do mundo</li>
+                            <li><strong>Monte Carlo Rally:</strong> Uma das corridas de rali mais antigas</li>
+                            <li><strong>AS Monaco FC:</strong> Clube de futebol que compete no campeonato francês</li>
+                            <li><strong>Torneio de Tênis de Monte Carlo:</strong> Evento importante do circuito ATP</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="discipline-card stagger-item">
+                    <div class="card-header">
+                        <i class="fas fa-language"></i>
+                        <h3>Língua e Identidade</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Mônaco possui uma rica herança linguística e cultural:</p>
+                        <ul>
+                            <li><strong>Língua oficial:</strong> Francês</li>
+                            <li><strong>Línguas faladas:</strong> Monegasco, italiano, inglês</li>
+                            <li><strong>Religião:</strong> Catolicismo romano (religião de estado)</li>
+                            <li><strong>Feriados:</strong> Festa do Príncipe (19 de novembro), Dia Nacional (19 de novembro)</li>
+                        </ul>
+                        <p>A cultura monegasca é uma mistura de influências francesas e italianas com tradições locais únicas.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="glossary-container">
+                <div class="glossary-card stagger-item">
+                    <h3>Frases Úteis em Monegasco</h3>
+                    <div class="glossary-item">
+                        <p><strong>Bonju</strong> - Bom dia / Olá</p>
+                    </div>
+                    <div class="glossary-item">
+                        <p><strong>Bona notte</strong> - Boa noite</p>
+                    </div>
+                    <div class="glossary-item">
+                        <p><strong>Merci</strong> - Obrigado</p>
+                    </div>
+                    <div class="glossary-item">
+                        <p><strong>Comu ti va?</strong> - Como vai você?</p>
+                    </div>
+                    <div class="glossary-item">
+                        <p><strong>A per vedei</strong> - Até logo</p>
+                    </div>
+                </div>
+                
+                <div class="glossary-card stagger-item">
+                    <h3>Valores Culturais</h3>
+                    <div class="glossary-item">
+                        <p><strong>Tradição e Inovação:</strong> Respeito pelas tradições combinado com modernidade</p>
+                    </div>
+                    <div class="glossary-item">
+                        <p><strong>Excelência:</strong> Busca pela perfeição em todos os aspectos da vida</p>
+                    </div>
+                    <div class="glossary-item">
+                        <p><strong>Discretude:</strong> Valorização da privacidade e elegância discreta</p>
+                    </div>
+                    <div class="glossary-item">
+                        <p><strong>Cosmopolitismo:</strong> Abertura a diferentes culturas e nacionalidades</p>
+                    </div>
+                    <div class="glossary-item">
+                        <p><strong>Sustentabilidade:</strong> Compromisso com a proteção ambiental</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="gallery">
+                <div class="gallery-item stagger-item">
+                    <img src="https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2032&q=80" alt="Palácio do Príncipe">
+                    <div class="gallery-overlay">
+                        <p>Palácio do Príncipe</p>
+                    </div>
+                </div>
+                <div class="gallery-item stagger-item">
+                    <img src="https://images.unsplash.com/photo-1590523277765-2a8b0b7a1b3f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Casino de Monte Carlo">
+                    <div class="gallery-overlay">
+                        <p>Casino de Monte Carlo</p>
+                    </div>
+                </div>
+                <div class="gallery-item stagger-item">
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Grande Prêmio de Mônaco">
+                    <div class="gallery-overlay">
+                        <p>Grande Prêmio de Mônaco</p>
+                    </div>
+                </div>
+                <div class="gallery-item stagger-item">
+                    <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Porto de Mônaco">
+                    <div class="gallery-overlay">
+                        <p>Porto de Mônaco</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Economia -->
+    <section id="economia" class="section section-dark">
+        <div class="container">
+            <div class="section-title">
+                <h2>Economia e Empreendedorismo</h2>
+                <p>O principado com uma das maiores rendas per capita do mundo</p>
+            </div>
+            
+            <div class="charts-container">
+                <div class="chart-card stagger-item">
+                    <h3 class="chart-title">Setores Econômicos</h3>
+                    <canvas id="sectorsChart"></canvas>
+                </div>
+                
+                <div class="chart-card stagger-item">
+                    <h3 class="chart-title">Fontes de Receita</h3>
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="disciplines-grid">
+                <div class="discipline-card stagger-item">
+                    <div class="card-header">
+                        <i class="fas fa-hotel"></i>
+                        <h3>Turismo e Entretenimento</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>O turismo é um pilar fundamental da economia monegasca:</p>
+                        <ul>
+                            <li><strong>Cassinos:</strong> Casino de Monte Carlo é uma atração mundialmente famosa</li>
+                            <li><strong>Hotéis de luxo:</strong> Hôtel de Paris, Hôtel Hermitage, Metropole</li>
+                            <li><strong>Eventos exclusivos:</strong> Grande Prêmio de F1, Bal da Rosa, etc.</li>
+                            <li><strong>Museus e cultura:</strong> Atrações como o Museu Oceanográfico</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="discipline-card stagger-item">
+                    <div class="card-header">
+                        <i class="fas fa-briefcase"></i>
+                        <h3>Serviços Financeiros</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Mônaco é um importante centro financeiro:</p>
+                        <ul>
+                            <li><strong>Bancos privados:</strong> Especializados em gestão de patrimônio</li>
+                            <li><strong>Seguros:</strong> Empresas de seguros internacionais</li>
+                            <li><strong>Gestão de patrimônio:</strong> Atendimento a clientes de alto patrimônio</li>
+                            <li><strong>Ausência de imposto de renda:</strong> Atrai residentes ricos e empresas</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="discipline-card stagger-item">
+                    <div class="card-header">
+                        <i class="fas fa-home"></i>
+                        <h3>Imobiliário de Luxo</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>O setor imobiliário em Mônaco é único:</p>
+                        <ul>
+                            <li><strong>Preços recordes:</strong> Entre os mais altos do mundo</li>
+                            <li><strong>Escassez de terra:</strong> Apenas 2,02 km² de território</li>
+                            <li><strong>Expansão para o mar:</strong> Criação de novos bairros como Fontvieille</li>
+                            <li><strong>Arquitetura exclusiva:</strong> Edifícios de luxo com vista para o mar</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Tecnologia -->
+    <section id="tecnologia" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tecnologia e Inovação</h2>
+                <p>Um pequeno país com grandes avanços tecnológicos</p>
+            </div>
+            
+            <div class="disciplines-grid">
+                <div class="discipline-card stagger-item">
+                    <div class="card-header">
+                        <i class="fas fa-recycle"></i>
+                        <h3>Sustentabilidade</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Mônaco é líder em tecnologias sustentáveis:</p>
+                        <ul>
+                            <li><strong>Energia solar:</strong> Instalações em edifícios públicos</li>
+                            <li><strong>Mobilidade elétrica:</strong> Incentivos para carros elétricos</li>
+                            <li><strong>Gestão de resíduos:</strong> Sistema avançado de reciclagem</li>
+                            <li><strong>Eficiência energética:</strong> Padrões rigorosos para construções</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="discipline-card stagger-item">
+                    <div class="card-header">
+                        <i class="fas fa-wifi"></i>
+                        <h3>Infraestrutura Digital</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Infraestrutura tecnológica de ponta:</p>
+                        <ul>
+                            <li><strong>Internet de alta velocidade:</strong> Cobertura completa de fibra óptica</li>
+                            <li><strong>Monaco Telecom:</strong> Operadora nacional de telecomunicações</li>
+                            <li><strong>Wi-Fi público gratuito:</strong> Disponível em toda a extensão do país</li>
+                            <li><strong>5G:</strong> Implementação pioneira da tecnologia 5G</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="discipline-card stagger-item">
+                    <div class="card-header">
+                        <i class="fas fa-heartbeat"></i>
+                        <h3>Saúde e Biotecnologia</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Investimentos em tecnologia médica:</p>
+                        <ul>
+                            <li><strong>Centro Hospitalar Princesse Grace:</strong> Hospital com tecnologia de ponta</li>
+                            <li><strong>Pesquisa médica:</strong> Centro Científico de Mônaco</li>
+                            <li><strong>Telemedicina:</strong> Serviços de saúde remotos</li>
+                            <li><strong>Startups de biotecnologia:</strong> Incubadora de empresas tecnológicas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="charts-container">
+                <div class="chart-card stagger-item">
+                    <h3 class="chart-title">Investimento em Tecnologia</h3>
+                    <canvas id="techChart"></canvas>
+                </div>
+                
+                <div class="chart-card stagger-item">
+                    <h3 class="chart-title">Conectividade Digital</h3>
+                    <canvas id="connectivityChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Expedição Interdisciplinar</h3>
+                    <p>Um projeto educacional integrando diferentes áreas do conhecimento para explorar o Principado de Mônaco.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Links Úteis</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://www.visitmonaco.com/" target="_blank">Site Oficial de Turismo de Mônaco</a></li>
+                        <li><a href="https://www.gouv.mc/" target="_blank">Governo do Principado de Mônaco</a></li>
+                        <li><a href="https://www.monaco-tribune.com/" target="_blank">Monaco Tribune - Notícias</a></li>
+                        <li><a href="https://www.palais.mc/" target="_blank">Palácio do Príncipe</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Créditos</h3>
+                    <p>Este site foi desenvolvido como projeto educacional para a disciplina "Publicar Aplicações Web".</p>
+                    <p><strong>Imagens:</strong> Unsplash, Pexels</p>
+                    <p><strong>Informações:</strong> Governo de Mônaco, Wikipedia, Monaco Statistics</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Expedição Interdisciplinar - Mônaco. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão Voltar ao Topo -->
+    <a href="#inicio" class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <script>
+        // Menu Mobile
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            const backToTop = document.getElementById('backToTop');
+            
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+                backToTop.classList.add('active');
+            } else {
+                header.classList.remove('scrolled');
+                backToTop.classList.remove('active');
+            }
+        });
+
+        // Animação de elementos ao scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observar elementos com classe stagger-item
+        document.querySelectorAll('.stagger-item').forEach(item => {
+            observer.observe(item);
+        });
+
+        // Gráficos com Chart.js
+        // Gráfico de Uso do Território
+        const landUseCtx = document.getElementById('landUseChart').getContext('2d');
+        const landUseChart = new Chart(landUseCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Área Urbana', 'Parques e Jardins', 'Infraestrutura', 'Área Portuária', 'Outros'],
+                datasets: [{
+                    data: [75, 12, 8, 3, 2],
+                    backgroundColor: [
+                        '#CE1126',
+                        '#4CAF50',
+                        '#FF9800',
+                        '#005BAC',
+                        '#9E9E9E'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+
+        // Gráfico de População por Bairro
+        const populationCtx = document.getElementById('populationChart').getContext('2d');
+        const populationChart = new Chart(populationCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Monte Carlo', 'La Condamine', 'Monaco-Ville', 'Fontvieille'],
+                datasets: [{
+                    label: 'População (milhares)',
+                    data: [15.2, 12.5, 3.0, 3.8],
+                    backgroundColor: '#CE1126',
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Gráfico de Setores Econômicos
+        const sectorsCtx = document.getElementById('sectorsChart').getContext('2d');
+        const sectorsChart = new Chart(sectorsCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Turismo e Hotelaria', 'Serviços Financeiros', 'Comércio', 'Imobiliário', 'Outros'],
+                datasets: [{
+                    data: [45, 25, 15, 10, 5],
+                    backgroundColor: [
+                        '#CE1126',
+                        '#005BAC',
+                        '#4CAF50',
+                        '#FF9800',
+                        '#9E9E9E'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+
+        // Gráfico de Fontes de Receita
+        const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+        const revenueChart = new Chart(revenueCtx, {
+            type: 'bar',
+            data: {
+                labels: ['IVA', 'Taxas Corporativas', 'Turismo', 'Impostos sobre Propriedade', 'Outros'],
+                datasets: [{
+                    label: 'Porcentagem do Total',
+                    data: [55, 20, 15, 5, 5],
+                    backgroundColor: '#005BAC',
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 60
+                    }
+                }
+            }
+        });
+
+        // Gráfico de Investimento em Tecnologia
+        const techCtx = document.getElementById('techChart').getContext('2d');
+        const techChart = new Chart(techCtx, {
+            type: 'line',
+            data: {
+                labels: ['2015', '2016', '2017', '2018', '2019', '2020', '2021'],
+                datasets: [{
+                    label: 'Investimento em Tecnologia (% do PIB)',
+                    data: [2.8, 3.0, 3.2, 3.5, 3.8, 4.2, 4.5],
+                    borderColor: '#CE1126',
+                    backgroundColor: 'rgba(206, 17, 38, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 2.0
+                    }
+                }
+            }
+        });
+
+        // Gráfico de Conectividade Digital
+        const connectivityCtx = document.getElementById('connectivityChart').getContext('2d');
+        const connectivityChart = new Chart(connectivityCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Fibra Óptica', 'Wi-Fi Público', '5G', 'Serviços Digitais Gov'],
+                datasets: [{
+                    label: 'Cobertura (%)',
+                    data: [98, 100, 95, 100],
+                    backgroundColor: '#4CAF50',
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
